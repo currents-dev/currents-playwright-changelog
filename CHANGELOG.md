@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.1](https://github.com/currents-dev/currents-playwright/compare/v2.14.0...v2.14.1) (2026-12-11)
+
+### Bug Fixes
+
+- support Playwright 1.66 retry rules: a test whose matching rule leaves fewer retries than the attempts it already ran (for example a network error that gets 2 retries, then an assertion failure that gets none) is now reported as done. Before this, Currents showed such a test as running and the run ended only at its inactivity timeout [ENG-2813] ([#1201](https://github.com/currents-dev/currents-playwright/issues/1201)) ([f7ea453](https://github.com/currents-dev/currents-playwright/commit/f7ea4539c539b7ef0ac26ab14a275c0136c57eaf))
+- drop the `regexp.escape`, `safe-regex2` and `source-map-support` dependencies ([1550bed](https://github.com/currents-dev/currents-playwright/commit/1550bedbb6581b8cc7617bc6761cf1f0c54e4e66))
+
 # [2.14.0](https://github.com/currents-dev/currents-playwright/compare/v2.13.0...v2.14.0) (2026-12-10)
 
 ### Bug Fixes
